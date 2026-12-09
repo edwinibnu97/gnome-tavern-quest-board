@@ -1,0 +1,11 @@
+Welcome to the Gnome Tavern — an on-chain quest board on Gno.land.
+Here's the idea: anyone can post a quest, and lock a bounty in GNOT.
+The tavern holds the coins in escrow.
+An adventurer claims the quest, does the work, and submits proof.
+The poster approves — and the bounty is released on the spot.
+Cancel an open quest, and the poster gets a full refund.
+We built a real Gno realm: four unit tests pass, and the full flow ran on a live local chain.
+Post, top up, claim, prove, approve — six transactions, verified on gnoweb.
+Six thousand ugnot paid out, three thousand still escrowed, escrow accounting exact.
+The board reads live chain state, and the code is open source.
+Come grab a quest at the Gnome Tavern — built for the DoraHacks Gnome Tavern hackathon.

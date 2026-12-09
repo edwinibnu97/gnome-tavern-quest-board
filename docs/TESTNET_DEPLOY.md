@@ -40,6 +40,9 @@ if protocol == protoHTTP || protocol == protoHTTPS {
 
 Then build: `go build -o gnokey-proxy ./gno.land/cmd/gnokey`
 (go 1.25.9 toolchain; set `GOTMPDIR=$HOME/go-tmp`).
+**A prebuilt patched binary is saved at `~/workspace/gnokey-proxy`**
+(built 9 Dec 2026 from `~/workspace/gno-src` with the patch above applied;
+verify with `/tmp/client.go.orig` diff if needed).
 Use `gnokey-proxy` in place of `gnokey` for all `-remote https://...` calls.
 Local devnet calls (`http://localhost:26657`) work with either binary
 (`NO_PROXY` covers localhost).
