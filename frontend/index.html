@@ -93,15 +93,15 @@
 <footer>
   Built for the Gnome Tavern Hackathon · Gno.land · DoraHacks ·
   <a href="https://dorahacks.io/hackathon/gnome-tavern" target="_blank" rel="noopener">dorahacks.io/hackathon/gnome-tavern</a><br>
-  Realm author: <code>g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq</code> · demo video &amp; repo linked on the DoraHacks submission.
+  Realm author: <code>g1knznxf5nsz3fh4j3fer0wq3vt8ul4h2uu7hw2q</code> · demo video &amp; repo linked on the DoraHacks submission.
 </footer>
 <script>
-const REALM = "gno.land/r/g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq/tavern";
+const REALM = "gno.land/r/g1knznxf5nsz3fh4j3fer0wq3vt8ul4h2uu7hw2q/tavern";
 const RPC = "https://rpc.latest.testnets.gno.land:443";
 const REPO = "https://github.com/edwinibnu97/gnome-tavern-quest-board";
 document.getElementById("realm-path").textContent = REALM;
 document.getElementById("repo-link").href = REPO;
-document.getElementById("gnoweb-link").href = "https://latest.testnets.gno.land/r/g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq/tavern";
+document.getElementById("gnoweb-link").href = "https://latest.testnets.gno.land/r/g1knznxf5nsz3fh4j3fer0wq3vt8ul4h2uu7hw2q/tavern";
 document.getElementById("cmd-post").textContent =
 `gnokey maketx call -pkgpath "${REALM}" -func "PostQuest" \\
   -args "Slay the cave rats" -args "Clear the cellar, bring back 3 tails." \\
@@ -130,10 +130,10 @@ async function qeval(expr){
 const DEMO = [
   { line: "#2 [open] Polish the tavern mugs | reward: 3000ugnot", status: "open",
     title: "Polish the tavern mugs", desc: "All 40 of them, spotless.",
-    poster: "g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq", claimer: "-" },
+    poster: "g1knznxf5nsz3fh4j3fer0wq3vt8ul4h2uu7hw2q", claimer: "-" },
   { line: "#1 [done] Slay the cave rats | reward: 0ugnot", status: "done",
     title: "Slay the cave rats", desc: "Clear the cellar, bring back 3 tails.",
-    poster: "g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq", claimer: "g1rvccs54qh2xjzkvvny7gy2qjajc7lggwgau64v" },
+    poster: "g1knznxf5nsz3fh4j3fer0wq3vt8ul4h2uu7hw2q", claimer: "g1rvccs54qh2xjzkvvny7gy2qjajc7lggwgau64v" },
 ];
 function questCard(q){
   return `<div class="card" style="margin:10px 0">

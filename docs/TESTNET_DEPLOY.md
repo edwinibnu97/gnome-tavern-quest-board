@@ -1,16 +1,16 @@
 # Gnome Tavern — Testnet deploy runbook (Onyx, `onyx-1`)
 
-Realm: `gno.land/r/g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq/tavern`
-Deployer key: `tavern-dev` → `g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq`
+Realm: `gno.land/r/g1knznxf5nsz3fh4j3fer0wq3vt8ul4h2uu7hw2q/tavern`
+Deployer key: `tavern-deploy2` → `g1knznxf5nsz3fh4j3fer0wq3vt8ul4h2uu7hw2q`
 (Local dev-only key in `~/.config/gno`. Never reuse for real funds.)
 
 ## Step 1 — Get test ugnot (BROWSER, human step)
 
 1. Open https://faucet.gno.land/ in a browser.
-2. Paste address `g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq`, pick network
+2. Paste address `g1knznxf5nsz3fh4j3fer0wq3vt8ul4h2uu7hw2q`, pick network
    **Onyx** (testnet), solve the Google reCAPTCHA, submit.
 3. Verify arrival (no key needed):
-   `gnokey query bank/balances/g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq -remote https://rpc.latest.testnets.gno.land:443`
+   `gnokey query bank/balances/g1knznxf5nsz3fh4j3fer0wq3vt8ul4h2uu7hw2q -remote https://rpc.latest.testnets.gno.land:443`
    (or via curl — see below; the stock `gnokey` cannot reach testnet from a
    proxied VM, see Step 2.)
 
@@ -52,11 +52,11 @@ Local devnet calls (`http://localhost:26657`) work with either binary
 ```bash
 cd realm
 gnokey-proxy maketx addpkg \
-  -pkgpath "gno.land/r/g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq/tavern" \
+  -pkgpath "gno.land/r/g1knznxf5nsz3fh4j3fer0wq3vt8ul4h2uu7hw2q/tavern" \
   -pkgdir . \
   -gas-fee 10000ugnot -gas-wanted 10000000 \
   -chainid onyx-1 -remote https://rpc.latest.testnets.gno.land:443 \
-  tavern-dev
+  tavern-deploy2
 ```
 
 Expected: `OK!`, a `TX HASH`, and a `PKGPATH` line. Storage deposit is
@@ -65,8 +65,8 @@ Expected: `OK!`, a `TX HASH`, and a `PKGPATH` line. Storage deposit is
 
 ## Step 4 — Verify
 
-- Browse: https://latest.testnets.gno.land/r/g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq/tavern
-- `gnokey-proxy query vm/qeval -remote https://rpc.latest.testnets.gno.land:443 -data "gno.land/r/g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq/tavern.Render()"`
+- Browse: https://latest.testnets.gno.land/r/g1knznxf5nsz3fh4j3fer0wq3vt8ul4h2uu7hw2q/tavern
+- `gnokey-proxy query vm/qeval -remote https://rpc.latest.testnets.gno.land:443 -data "gno.land/r/g1knznxf5nsz3fh4j3fer0wq3vt8ul4h2uu7hw2q/tavern.Render()"`
 - Smoke test on testnet (same commands as the local run, `-chainid onyx-1`):
   PostQuest → ClaimQuest → SubmitProof → ApproveQuest.
 - The frontend (`frontend/index.html`) picks up live state automatically

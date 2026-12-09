@@ -19,7 +19,7 @@ func resetTestState() {
 func TestQuestLifecycle(cur realm, t *testing.T) {
 	defer resetTestState()
 
-	pkgAddr := chain.PackageAddress("gno.land/r/g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq/tavern")
+	pkgAddr := chain.PackageAddress("gno.land/r/g1knznxf5nsz3fh4j3fer0wq3vt8ul4h2uu7hw2q/tavern")
 	poster := address("g1wdjkuer9wgc47h6lta047h6lta047h6l56jtjc")
 	adventurer := address("g1wfjkx6tsd9jkuap3ta047h6lta047h6lkk20gv")
 
@@ -79,7 +79,7 @@ func TestQuestLifecycle(cur realm, t *testing.T) {
 func TestCancelRefundsPoster(cur realm, t *testing.T) {
 	defer resetTestState()
 
-	pkgAddr := chain.PackageAddress("gno.land/r/g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq/tavern")
+	pkgAddr := chain.PackageAddress("gno.land/r/g1knznxf5nsz3fh4j3fer0wq3vt8ul4h2uu7hw2q/tavern")
 	poster := address("g1wdjkuer9wgc47h6lta047h6lta047h6l56jtjc")
 	testing.IssueCoins(pkgAddr, chain.Coins{{Denom: "ugnot", Amount: 100000000}})
 
@@ -105,7 +105,7 @@ func TestCancelRefundsPoster(cur realm, t *testing.T) {
 func TestAbandonReopensQuest(cur realm, t *testing.T) {
 	defer resetTestState()
 
-	pkgAddr := chain.PackageAddress("gno.land/r/g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq/tavern")
+	pkgAddr := chain.PackageAddress("gno.land/r/g1knznxf5nsz3fh4j3fer0wq3vt8ul4h2uu7hw2q/tavern")
 	poster := address("g1wdjkuer9wgc47h6lta047h6lta047h6l56jtjc")
 	adventurer := address("g1wfjkx6tsd9jkuap3ta047h6lta047h6lkk20gv")
 	testing.IssueCoins(pkgAddr, chain.Coins{{Denom: "ugnot", Amount: 100000000}})
@@ -131,7 +131,7 @@ func TestAbandonReopensQuest(cur realm, t *testing.T) {
 func TestRenderBoard(cur realm, t *testing.T) {
 	defer resetTestState()
 
-	pkgAddr := chain.PackageAddress("gno.land/r/g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq/tavern")
+	pkgAddr := chain.PackageAddress("gno.land/r/g1knznxf5nsz3fh4j3fer0wq3vt8ul4h2uu7hw2q/tavern")
 	poster := address("g1wdjkuer9wgc47h6lta047h6lta047h6l56jtjc")
 	testing.IssueCoins(pkgAddr, chain.Coins{{Denom: "ugnot", Amount: 100000000}})
 

@@ -10,7 +10,7 @@ time for a full refund.
 
 | | |
 |---|---|
-| Realm (testnet, after deploy) | `gno.land/r/g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq/tavern` |
+| Realm (testnet, after deploy) | `gno.land/r/g1knznxf5nsz3fh4j3fer0wq3vt8ul4h2uu7hw2q/tavern` |
 | Network | Onyx testnet (`onyx-1`), RPC `https://rpc.latest.testnets.gno.land:443` |
 | Frontend | [`frontend/index.html`](frontend/index.html) — live board, reads chain state via public RPC |
 | Demo video | [`video/`](video/) (MP4, link on the DoraHacks submission) |
