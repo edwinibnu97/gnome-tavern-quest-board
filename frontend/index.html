@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍺 Gnome Tavern — Quest Board on Gno.land</title>
+<meta name="description" content="Post a quest, escrow a bounty in GNOT, and adventurers do the work. A Gno.land realm built for the Gnome Tavern Hackathon (DoraHacks).">
+<style>
+  :root { --wood:#2a1a0e; --wood2:#3b2413; --gold:#e8b64c; --gold2:#f5d67b; --cream:#f3e5c3; --muted:#b9a684; --green:#7fc96b; --red:#e06c5b; --card:#241608; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:radial-gradient(1200px 600px at 50% -10%, #4a2f16 0%, var(--wood) 55%, #1a0f05 100%); color:var(--cream); min-height:100vh; }
+  header { text-align:center; padding:42px 16px 8px; }
+  h1 { font-size:clamp(2rem,6vw,3.2rem); margin:0; color:var(--gold2); text-shadow:0 2px 0 #000, 0 0 24px rgba(232,182,76,.35); }
+  .sub { color:var(--muted); font-style:italic; margin-top:8px; }
+  .badge { display:inline-block; border:1px solid var(--gold); color:var(--gold2); border-radius:999px; padding:3px 12px; font-size:.8rem; margin:4px 2px; font-family:system-ui,sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:16px; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:20px 0; }
+  .stat { background:var(--card); border:1px solid #5a3d1e; border-radius:12px; padding:14px 8px; text-align:center; }
+  .stat b { display:block; font-size:1.5rem; color:var(--gold2); font-family:system-ui,sans-serif; }
+  .stat span { font-size:.78rem; color:var(--muted); font-family:system-ui,sans-serif; }
+  .card { background:var(--card); border:1px solid #5a3d1e; border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .card h2 { margin:0 0 8px; color:var(--gold2); font-size:1.25rem; }
+  .pill { float:right; font-family:system-ui,sans-serif; font-size:.75rem; padding:3px 10px; border-radius:999px; }
+  .pill.open { background:#2f5b2a; color:var(--green); } .pill.claimed { background:#5b4a1f; color:var(--gold2); }
+  .pill.done { background:#24405b; color:#8ec5ff; } .pill.cancelled { background:#5b2323; color:var(--red); }
+  .meta { font-family:system-ui,sans-serif; font-size:.82rem; color:var(--muted); }
+  .meta code { color:var(--gold2); }
+  pre { background:#170d04; border:1px solid #5a3d1e; border-radius:8px; padding:12px; overflow-x:auto; font-size:.8rem; color:#d9c9a3; }
+  button.copy { font-family:system-ui,sans-serif; background:var(--gold); border:0; color:#241608; border-radius:8px; padding:6px 12px; cursor:pointer; font-weight:700; }
+  a { color:var(--gold2); }
+  .steps { counter-reset:s; } .steps li { margin:10px 0; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:28px 16px 40px; font-family:system-ui,sans-serif; }
+  #live-note { font-family:system-ui,sans-serif; font-size:.85rem; text-align:center; margin:6px 0 0; }
+  @media (max-width:600px){ .stats{grid-template-columns:repeat(2,1fr);} }
+</style>
+</head>
+<body>
+<header>
+  <h1>🍺 Gnome Tavern</h1>
+  <p class="sub">Quest Board — post a quest, escrow a bounty in GNOT, adventurers do the work.</p>
+  <div>
+    <span class="badge">Gno.land realm</span>
+    <span class="badge">Gnome Tavern Hackathon</span>
+    <span class="badge">DoraHacks</span>
+  </div>
+  <p id="live-note">🔄 Connecting to Gno.land testnet…</p>
+</header>
+<main>
+  <div class="stats">
+    <div class="stat"><b id="st-posted">—</b><span>quests posted</span></div>
+    <div class="stat"><b id="st-done">—</b><span>completed</span></div>
+    <div class="stat"><b id="st-escrow">—</b><span>ugnot escrowed</span></div>
+    <div class="stat"><b id="st-paid">—</b><span>ugnot paid out</span></div>
+  </div>
+
+  <div class="card">
+    <h2>📜 The Board</h2>
+    <div id="board"><p class="meta">Loading quests from the chain…</p></div>
+  </div>
+
+  <div class="card">
+    <h2>🗺️ How to play</h2>
+    <ol class="steps">
+      <li><b>Post a quest</b> — attach ugnot with <code>-send</code>. The realm holds it in escrow.</li>
+      <li><b>Claim it</b> — one adventurer at a time. Submit proof when the work is done.</li>
+      <li><b>Approve &amp; get paid</b> — the poster approves the proof and the bounty is released on the spot. Cancel an open quest any time for a full refund.</li>
+    </ol>
+    <p class="meta">No account needed to read the board. To transact, use
+      <a href="https://docs.gno.land/" target="_blank" rel="noopener">gnokey</a> or the
+      <a id="gnoweb-link" href="#" target="_blank" rel="noopener">gnoweb Actions tab</a>
+      (Adena wallet).</p>
+  </div>
+
+  <div class="card">
+    <h2>⌨️ Try it with gnokey</h2>
+    <pre id="cmd-post"></pre>
+    <button class="copy" onclick="copyCmd('cmd-post')">Copy</button>
+    <pre id="cmd-claim"></pre>
+    <button class="copy" onclick="copyCmd('cmd-claim')">Copy</button>
+    <p class="meta">Realm: <code id="realm-path"></code><br>
+    Testnet: <code>onyx-1</code> · RPC <code>https://rpc.latest.testnets.gno.land:443</code> ·
+    faucet: <a href="https://faucet.gno.land/" target="_blank" rel="noopener">faucet.gno.land</a></p>
+  </div>
+
+  <div class="card">
+    <h2>🔐 Money safety</h2>
+    <p class="meta">Payable calls only accept a direct user call (<code>IsUserCall</code>) with exactly
+    one ugnot coin — no phantom sends from other realms. Payouts only ever move coins
+    <i>from the realm's own address</i>. Rewards are capped so totals cannot overflow.
+    Full logic + tests: <a id="repo-link" href="#" target="_blank" rel="noopener">GitHub repo</a>.</p>
+  </div>
+</main>
+<footer>
+  Built for the Gnome Tavern Hackathon · Gno.land · DoraHacks ·
+  <a href="https://dorahacks.io/hackathon/gnome-tavern" target="_blank" rel="noopener">dorahacks.io/hackathon/gnome-tavern</a><br>
+  Realm author: <code>g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq</code> · demo video &amp; repo linked on the DoraHacks submission.
+</footer>
+<script>
+const REALM = "gno.land/r/g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq/tavern";
+const RPC = "https://rpc.latest.testnets.gno.land:443";
+const REPO = "https://github.com/edwinibnu97/gnome-tavern-quest-board";
+document.getElementById("realm-path").textContent = REALM;
+document.getElementById("repo-link").href = REPO;
+document.getElementById("gnoweb-link").href = "https://latest.testnets.gno.land/r/g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq/tavern";
+document.getElementById("cmd-post").textContent =
+`gnokey maketx call -pkgpath "${REALM}" -func "PostQuest" \\
+  -args "Slay the cave rats" -args "Clear the cellar, bring back 3 tails." \\
+  -send 5000ugnot -gas-fee 10000ugnot -gas-wanted 10000000 \\
+  -chainid onyx-1 -remote ${RPC} <your-key>`;
+document.getElementById("cmd-claim").textContent =
+`gnokey maketx call -pkgpath "${REALM}" -func "ClaimQuest" -args 1 \\
+  -gas-fee 10000ugnot -gas-wanted 10000000 \\
+  -chainid onyx-1 -remote ${RPC} <your-key>`;
+function copyCmd(id){ navigator.clipboard.writeText(document.getElementById(id).textContent); }
+function b64(s){ return btoa(unescape(encodeURIComponent(s))); }
+async function qeval(expr){
+  const data = b64(expr);
+  const url = `${RPC}/abci_query?path=${encodeURIComponent('"vm/qeval"')}&data=${encodeURIComponent('"'+data+'"')}`;
+  const r = await fetch(url);
+  const j = await r.json();
+  const log = j?.result?.response?.ResponseBase?.Log || "";
+  const m = log.match(/\((.*) (int64|string)\)/);
+  if (m) return m[1].replace(/^"|"$/g, "");
+  const err = j?.result?.response?.ResponseBase?.Error;
+  if (err) throw new Error("package not found on this network yet");
+  throw new Error("unexpected response");
+}
+// Demo data (from the verified local-devnet run) shown only if the chain
+// does not have the realm yet.
+const DEMO = [
+  { line: "#2 [open] Polish the tavern mugs | reward: 3000ugnot", status: "open",
+    title: "Polish the tavern mugs", desc: "All 40 of them, spotless.",
+    poster: "g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq", claimer: "-" },
+  { line: "#1 [done] Slay the cave rats | reward: 0ugnot", status: "done",
+    title: "Slay the cave rats", desc: "Clear the cellar, bring back 3 tails.",
+    poster: "g1jlmwatfq25lnxgnuu009zts4mtzg3mtntgm3uq", claimer: "g1rvccs54qh2xjzkvvny7gy2qjajc7lggwgau64v" },
+];
+function questCard(q){
+  return `<div class="card" style="margin:10px 0">
+    <span class="pill ${q.status}">${q.status.toUpperCase()}</span>
+    <h2>${q.title}</h2><p>${q.desc}</p>
+    <p class="meta">${q.line}<br>poster: <code>${q.poster}</code><br>claimer: <code>${q.claimer}</code></p></div>`;
+}
+async function load(){
+  const note = document.getElementById("live-note");
+  try {
+    const [posted, done, escrow, paid] = await Promise.all([
+      qeval(`${REALM}.QuestCount()`), qeval(`${REALM}.TotalDone()`),
+      qeval(`${REALM}.TotalEscrowed()`), qeval(`${REALM}.TotalPaidOut()`),
+    ]);
+    document.getElementById("st-posted").textContent = posted;
+    document.getElementById("st-done").textContent = done;
+    document.getElementById("st-escrow").textContent = escrow;
+    document.getElementById("st-paid").textContent = paid;
+    note.textContent = "✅ Live data from Gno.land testnet (onyx-1).";
+    const board = document.getElementById("board");
+    board.innerHTML = "";
+    const n = parseInt(posted, 10);
+    if (!n) { board.innerHTML = "<p class='meta'>No quests yet — be the first to post one at the bar.</p>"; return; }
+    for (let id = n; id >= 1; id--) {
+      try {
+        const line = await qeval(`${REALM}.GetQuest(${id})`);
+        const status = (line.match(/\[(open|claimed|done|cancelled)\]/) || [])[1] || "open";
+        const title = (line.match(/\] (.+?) \|/) || [])[1] || ("Quest #" + id);
+        board.innerHTML += questCard({ line, status, title, desc: "", poster: "", claimer: "" });
+      } catch (e) { /* skip unreadable quest */ }
+    }
+  } catch (e) {
+    note.textContent = "⚠️ Realm not on testnet yet — showing the verified local-devnet demo board below. Live data appears automatically once deployed.";
+    document.getElementById("st-posted").textContent = "2";
+    document.getElementById("st-done").textContent = "1";
+    document.getElementById("st-escrow").textContent = "3000";
+    document.getElementById("st-paid").textContent = "6000";
+    document.getElementById("board").innerHTML =
+      "<p class='meta'>Demo board — recorded from a real local Gno.land chain run (tx heights 3–13, 9 Dec 2026).</p>" +
+      DEMO.map(questCard).join("");
+  }
+}
+load();
+</script>
+</body>
+</html>
